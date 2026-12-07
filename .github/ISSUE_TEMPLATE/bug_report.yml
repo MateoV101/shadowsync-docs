@@ -1,0 +1,23 @@
+name: Docs bug
+description: A page that is wrong, unclear or broken.
+labels: [bug]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Page URL
+      placeholder: https://mateov101.github.io/shadowsync-docs/get-started/install/
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's wrong or unclear
+      description: Quote the sentence if you can. Remove hosts, client names and credentials.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested fix
+      description: Optional. What the page should say instead.

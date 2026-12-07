@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ShadowSync architecture</title>
+<link rel="stylesheet" href="architecture.css">
+<script>if (/dark/.test(location.search)) document.documentElement.classList.add("dark");</script>
+</head>
+<body>
+<div class="canvas">
+
+<svg class="wires" viewBox="0 0 1400 880">
+  <defs>
+    <marker id="h" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="ha" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto-start-reverse"><path class="head-acc" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+
+  <path class="wire" d="M342,128 H548" marker-start="url(#h)" marker-end="url(#h)"/>
+  <path class="wire" d="M197,188 V260" marker-start="url(#h)" marker-end="url(#h)"/>
+  <path class="wire" d="M740,260 V188" marker-end="url(#h)"/>
+  <path class="wire" d="M548,260 L342,188" marker-start="url(#h)" marker-end="url(#h)"/>
+  <path class="wire" d="M548,276 H342" marker-end="url(#h)"/>
+  <path class="wire" d="M800,320 H1036" marker-start="url(#h)" marker-end="url(#h)"/>
+
+  <path class="wire" d="M342,752 H548" marker-start="url(#h)" marker-end="url(#h)"/>
+  <path class="wire" d="M197,620 V692" marker-start="url(#h)" marker-end="url(#h)"/>
+  <path class="wire" d="M740,620 V692" marker-end="url(#h)"/>
+  <path class="wire" d="M548,620 L342,692" marker-start="url(#h)" marker-end="url(#h)"/>
+  <path class="wire" d="M548,596 H342" marker-end="url(#h)"/>
+  <path class="wire" d="M800,576 H1036" marker-start="url(#h)" marker-end="url(#h)"/>
+
+  <path class="wire" d="M1206,196 V260" marker-end="url(#h)"/>
+  <path class="wire" d="M1060,620 V820 H1084" marker-end="url(#h)"/>
+  <path class="wire" d="M1060,720 H1084" marker-end="url(#h)"/>
+  <circle class="dot" cx="1060" cy="720" r="4"/>
+
+  <path class="flow" d="M342,356 H546" marker-end="url(#ha)"/>
+  <path class="flow" d="M800,356 H1034" marker-end="url(#ha)"/>
+  <path class="flow" d="M1036,540 H802" marker-end="url(#ha)"/>
+  <path class="flow" d="M548,540 H344" marker-end="url(#ha)"/>
+</svg>
+
+<svg class="top" viewBox="0 0 1400 880">
+  <path class="flow" d="M1036,354 V542"/>
+  <circle class="bcirc" cx="445" cy="356" r="16"/><text class="bnum" x="445" y="357">1</text>
+  <circle class="bcirc" cx="445" cy="540" r="16"/><text class="bnum" x="445" y="541">3</text>
+</svg>
+
+<div class="machine" style="left:24px;top:24px;width:800px;height:396px"></div>
+<div class="legend" style="left:44px;top:6px"><svg class="i"><use href="#i-person"/></svg>alice</div>
+
+<div class="box" style="left:52px;top:68px;width:290px;height:120px">
+  <div class="row"><svg class="i"><use href="#i-folder"/></svg><span class="title">Engagement vault</span></div>
+  <div class="sub path">~/ShadowSync/acme-corp</div>
+  <div class="sub">Markdown notes</div>
+</div>
+<div class="box" style="left:548px;top:68px;width:252px;height:120px">
+  <div class="row"><svg class="i"><use href="#i-obsidian"/></svg><span class="title">Obsidian</span></div>
+  <div class="sub">+ ShadowSync plugin</div>
+</div>
+<div class="box" style="left:52px;top:260px;width:290px;height:120px;gap:4px;padding:10px 18px">
+  <div class="row"><svg class="i"><use href="#i-claude"/></svg><span class="title">Claude Code</span></div>
+  <div class="row"><svg class="i"><use href="#i-terminal"/></svg><span class="title">Codex</span></div>
+  <div class="sub">hooks + ss-team MCP</div>
+</div>
+<div class="box" style="left:548px;top:260px;width:252px;height:120px">
+  <div class="row"><svg class="i"><use href="#i-sync"/></svg><span class="title mono">ss</span></div>
+  <div class="sub">the CLI</div>
+</div>
+
+<div class="t c" style="left:345px;top:96px;width:200px">read / write</div>
+<div class="t" style="left:211px;top:211px">read / write</div>
+<div class="t r" style="left:548px;top:198px;width:180px">installs plugin,<br>bridges 5 tools</div>
+<div class="t" style="left:390px;top:176px">syncs</div>
+<div class="t" style="left:354px;top:245px">starts</div>
+<div class="t c acc" style="left:342px;top:288px;width:206px">confirms a finding,<br>broadcasts it</div>
+<div class="t c gap" style="left:836px;top:256px;width:188px">sync over<br>mutual TLS :8443</div>
+
+<div class="machine" style="left:24px;top:460px;width:800px;height:396px"></div>
+<div class="legend" style="left:44px;top:442px"><svg class="i"><use href="#i-person"/></svg>bob</div>
+
+<div class="box" style="left:52px;top:500px;width:290px;height:120px;gap:4px;padding:10px 18px">
+  <div class="row"><svg class="i"><use href="#i-claude"/></svg><span class="title">Claude Code</span></div>
+  <div class="row"><svg class="i"><use href="#i-terminal"/></svg><span class="title">Codex</span></div>
+  <div class="sub">hooks + ss-team MCP</div>
+</div>
+<div class="box" style="left:548px;top:500px;width:252px;height:120px">
+  <div class="row"><svg class="i"><use href="#i-sync"/></svg><span class="title mono">ss</span></div>
+  <div class="sub">the CLI</div>
+</div>
+<div class="box" style="left:52px;top:692px;width:290px;height:120px">
+  <div class="row"><svg class="i"><use href="#i-folder"/></svg><span class="title">Engagement vault</span></div>
+  <div class="sub path">~/ShadowSync/acme-corp</div>
+  <div class="sub">Markdown notes</div>
+</div>
+<div class="box" style="left:548px;top:692px;width:252px;height:120px">
+  <div class="row"><svg class="i"><use href="#i-obsidian"/></svg><span class="title">Obsidian</span></div>
+  <div class="sub">+ ShadowSync plugin</div>
+</div>
+
+<div class="t c acc" style="left:342px;top:470px;width:206px">at its next step,<br>or wakes if idle</div>
+<div class="t" style="left:354px;top:600px">starts</div>
+<div class="t" style="left:390px;top:677px">syncs</div>
+<div class="t" style="left:211px;top:643px">read / write</div>
+<div class="t r" style="left:548px;top:630px;width:180px">installs plugin,<br>bridges 5 tools</div>
+<div class="t c" style="left:345px;top:757px;width:200px">read / write</div>
+<div class="t c gap" style="left:836px;top:582px;width:188px">sync over<br>mutual TLS :8443</div>
+
+<div class="box" style="left:1036px;top:24px;width:340px;height:172px">
+  <div class="row"><svg class="i"><use href="#i-browser"/></svg><span class="title">Browser</span></div>
+  <div class="sub">web console <span class="mono">:8445</span></div>
+  <div class="sub">admins and members</div>
+  <div class="sub">docs built in at <span class="mono">/docs/</span></div>
+</div>
+
+<div class="box server" style="left:1036px;top:260px;width:340px;height:360px">
+  <img class="logo-light" src="../../docs/assets/images/logo.png" alt="">
+  <img class="logo-dark" src="../../docs/assets/images/logo-dark.png" alt="">
+  <div class="title">ShadowSync server</div>
+  <div class="sub mono">ss-server</div>
+  <div class="pill"><span class="badge">2</span><span>sends it to everyone<br>on the engagement</span></div>
+</div>
+
+<div class="box" style="left:1084px;top:684px;width:292px;height:72px">
+  <div class="row"><svg class="i"><use href="#i-postgres"/></svg><div><div class="title">Postgres</div><div class="sub">metadata</div></div></div>
+</div>
+<div class="box" style="left:1084px;top:784px;width:292px;height:72px">
+  <div class="row"><svg class="i"><use href="#i-database"/></svg><div><div class="title">S3 / SeaweedFS</div><div class="sub">encrypted files</div></div></div>
+</div>
+
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-person" viewBox="0 0 24 24"><path d="M12 2.5a5.5 5.5 0 0 1 3.096 10.047 9.005 9.005 0 0 1 5.9 8.181.75.75 0 1 1-1.499.044 7.5 7.5 0 0 0-14.993 0 .75.75 0 0 1-1.5-.045 9.005 9.005 0 0 1 5.9-8.18A5.5 5.5 0 0 1 12 2.5M8 8a4 4 0 1 0 8 0 4 4 0 0 0-8 0"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M2 4.75C2 3.784 2.784 3 3.75 3h4.971c.58 0 1.12.286 1.447.765l1.404 2.063c.046.069.124.11.207.11h8.471c.966 0 1.75.783 1.75 1.75V19.25A1.75 1.75 0 0 1 20.25 21H3.75A1.75 1.75 0 0 1 2 19.25Zm1.75-.25a.25.25 0 0 0-.25.25v14.5c0 .138.112.25.25.25h16.5a.25.25 0 0 0 .25-.25V7.687a.25.25 0 0 0-.25-.25h-8.471a1.75 1.75 0 0 1-1.447-.765L8.928 4.61a.25.25 0 0 0-.208-.11Z"/></symbol>
+<symbol id="i-terminal" viewBox="0 0 24 24"><path d="M9.25 12a.75.75 0 0 1-.22.53l-2.75 2.75a.75.75 0 0 1-1.06-1.06L7.44 12 5.22 9.78a.75.75 0 1 1 1.06-1.06l2.75 2.75c.141.14.22.331.22.53m2 2a.75.75 0 0 0 0 1.5h5a.75.75 0 0 0 0-1.5z"/><path d="M0 4.75C0 3.784.784 3 1.75 3h20.5c.966 0 1.75.784 1.75 1.75v14.5A1.75 1.75 0 0 1 22.25 21H1.75A1.75 1.75 0 0 1 0 19.25Zm1.75-.25a.25.25 0 0 0-.25.25v14.5c0 .138.112.25.25.25h20.5a.25.25 0 0 0 .25-.25V4.75a.25.25 0 0 0-.25-.25Z"/></symbol>
+<symbol id="i-browser" viewBox="0 0 24 24"><path d="M0 3.75C0 2.784.784 2 1.75 2h20.5c.966 0 1.75.784 1.75 1.75v16.5A1.75 1.75 0 0 1 22.25 22H1.75A1.75 1.75 0 0 1 0 20.25ZM22.5 7h-21v13.25c0 .138.112.25.25.25h20.5a.25.25 0 0 0 .25-.25Zm-10-3.5v2h10V3.75a.25.25 0 0 0-.25-.25ZM7 3.5v2h4v-2Zm-5.25 0a.25.25 0 0 0-.25.25V5.5h4v-2Z"/></symbol>
+<symbol id="i-database" viewBox="0 0 24 24"><path d="M12 1.25c2.487 0 4.773.402 6.466 1.079.844.337 1.577.758 2.112 1.264.536.507.922 1.151.922 1.907v12.987l-.026.013h.026c0 .756-.386 1.4-.922 1.907-.535.506-1.268.927-2.112 1.264-1.693.677-3.979 1.079-6.466 1.079s-4.774-.402-6.466-1.079c-.844-.337-1.577-.758-2.112-1.264C2.886 19.9 2.5 19.256 2.5 18.5h.026l-.026-.013V5.5c0-.756.386-1.4.922-1.907.535-.506 1.268-.927 2.112-1.264C7.226 1.652 9.513 1.25 12 1.25M4 14.371v4.116l-.013.013H4c0 .211.103.487.453.817.351.332.898.666 1.638.962 1.475.589 3.564.971 5.909.971s4.434-.381 5.909-.971c.739-.296 1.288-.63 1.638-.962.349-.33.453-.607.453-.817h.013L20 18.487v-4.116a8 8 0 0 1-1.534.8c-1.693.677-3.979 1.079-6.466 1.079s-4.774-.402-6.466-1.079a8 8 0 0 1-1.534-.8M20 12V7.871a8 8 0 0 1-1.534.8C16.773 9.348 14.487 9.75 12 9.75s-4.774-.402-6.466-1.079A8 8 0 0 1 4 7.871V12c0 .21.104.487.453.817.35.332.899.666 1.638.961 1.475.59 3.564.972 5.909.972s4.434-.382 5.909-.972c.74-.295 1.287-.629 1.638-.96.35-.33.453-.607.453-.818M4 5.5c0 .211.103.487.453.817.351.332.898.666 1.638.962 1.475.589 3.564.971 5.909.971s4.434-.381 5.909-.971c.739-.296 1.288-.63 1.638-.962.349-.33.453-.607.453-.817 0-.211-.103-.487-.453-.817-.351-.332-.898-.666-1.638-.962-1.475-.589-3.564-.971-5.909-.971s-4.434.381-5.909.971c-.739.296-1.288.63-1.638.962C4.104 5.013 4 5.29 4 5.5"/></symbol>
+<symbol id="i-obsidian" viewBox="0 0 24 24"><path d="M19.355 18.538a68.967 68.959 0 0 0 1.858-2.954.81.81 0 0 0-.062-.9c-.516-.685-1.504-2.075-2.042-3.362-.553-1.321-.636-3.375-.64-4.377a1.7 1.7 0 0 0-.358-1.05l-3.198-4.064a4 4 0 0 1-.076.543c-.106.503-.307 1.004-.536 1.5-.134.29-.29.6-.446.914l-.31.626c-.516 1.068-.997 2.227-1.132 3.59-.124 1.26.046 2.73.815 4.481q.192.016.386.044a6.36 6.36 0 0 1 3.326 1.505c.916.79 1.744 1.922 2.415 3.5zM8.199 22.569q.11.019.22.02c.78.024 2.095.092 3.16.29.87.16 2.593.64 4.01 1.055 1.083.316 2.198-.548 2.355-1.664.114-.814.33-1.735.725-2.58l-.01.005c-.67-1.87-1.522-3.078-2.416-3.849a5.3 5.3 0 0 0-2.778-1.257c-1.54-.216-2.952.19-3.84.45.532 2.218.368 4.829-1.425 7.531zM5.533 9.938q-.035.15-.098.29L2.82 16.059a1.6 1.6 0 0 0 .313 1.772l4.116 4.24c2.103-3.101 1.796-6.02.836-8.3-.728-1.73-1.832-3.081-2.55-3.831zM9.32 14.01c.615-.183 1.606-.465 2.745-.534-.683-1.725-.848-3.233-.716-4.577.154-1.552.7-2.847 1.235-3.95q.17-.35.328-.664c.149-.297.288-.577.419-.86.217-.47.379-.885.46-1.27.08-.38.08-.72-.014-1.043-.095-.325-.297-.675-.68-1.06a1.6 1.6 0 0 0-1.475.36l-4.95 4.452a1.6 1.6 0 0 0-.513.952l-.427 2.83c.672.59 2.328 2.316 3.335 4.711q.136.317.253.653"/></symbol>
+<symbol id="i-claude" viewBox="0 0 24 24"><path d="m4.714 15.956 4.718-2.648.079-.23-.08-.128h-.23l-.79-.048-2.695-.073-2.337-.097-2.265-.122-.57-.121-.535-.704.055-.353.48-.321.685.06 1.518.104 2.277.157 1.651.098 2.447.255h.389l.054-.158-.133-.097-.103-.098-2.356-1.596-2.55-1.688-1.336-.972-.722-.491L2 6.223l-.158-1.008.656-.722.88.06.224.061.893.686 1.906 1.476 2.49 1.833.364.304.146-.104.018-.072-.164-.274-1.354-2.446-1.445-2.49-.644-1.032-.17-.619a3 3 0 0 1-.103-.729L6.287.133 6.7 0l.995.134.42.364.619 1.415L9.735 4.14l1.555 3.03.455.898.243.832.09.255h.159V9.01l.127-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.583.28.48.685-.067.444-.286 1.851-.558 2.903-.365 1.942h.213l.243-.242.983-1.306 1.652-2.064.728-.82.85-.904.547-.431h1.032l.759 1.129-.34 1.166-1.063 1.347-.88 1.142-1.263 1.7-.79 1.36.074.11.188-.02 2.853-.606 1.542-.28 1.84-.315.832.388.09.395-.327.807-1.967.486-2.307.462-3.436.813-.043.03.049.061 1.548.146.662.036h1.62l3.018.225.79.522.473.638-.08.485-1.213.62-1.64-.389-3.825-.91-1.31-.329h-.183v.11l1.093 1.068 2.003 1.81 2.508 2.33.127.578-.321.455-.34-.049-2.204-1.657-.85-.747-1.925-1.62h-.127v.17l.443.649 2.343 3.521.122 1.08-.17.353-.607.213-.668-.122-1.372-1.924-1.415-2.168-1.141-1.943-.14.08-.674 7.254-.316.37-.728.28-.607-.461-.322-.747.322-1.476.388-1.924.316-1.53.285-1.9.17-.632-.012-.042-.14.018-1.432 1.967-2.18 2.945-1.724 1.845-.413.164-.716-.37.066-.662.401-.589 2.386-3.036 1.439-1.882.929-1.086-.006-.158h-.055L4.138 18.56l-1.13.146-.485-.456.06-.746.231-.243 1.907-1.312Z"/></symbol>
+<symbol id="i-postgres" viewBox="0 0 24 24"><path d="M23.56 14.723a.5.5 0 0 0-.057-.12q-.21-.395-1.007-.231c-1.654.34-2.294.13-2.526-.02 1.342-2.048 2.445-4.522 3.041-6.83.272-1.05.798-3.523.122-4.73a1.6 1.6 0 0 0-.15-.236C21.693.91 19.8.025 17.51.001c-1.495-.016-2.77.346-3.116.479a10 10 0 0 0-.516-.082 8 8 0 0 0-1.312-.127c-1.182-.019-2.203.264-3.05.84C8.66.79 4.729-.534 2.296 1.19.935 2.153.309 3.873.43 6.304c.041.818.507 3.334 1.243 5.744q.69 2.26 1.433 3.582.83 1.493 1.714 1.79c.448.148 1.133.143 1.858-.729a56 56 0 0 1 1.945-2.206c.435.235.906.362 1.39.377v.004a11 11 0 0 0-.247.305c-.339.43-.41.52-1.5.745-.31.064-1.134.233-1.146.811a.6.6 0 0 0 .091.327c.227.423.922.61 1.015.633 1.335.333 2.505.092 3.372-.679-.017 2.231.077 4.418.345 5.088.221.553.762 1.904 2.47 1.904q.375.001.829-.094c1.782-.382 2.556-1.17 2.855-2.906.15-.87.402-2.875.539-4.101.017-.07.036-.12.057-.136 0 0 .07-.048.427.03l.044.007.254.022.015.001c.847.039 1.911-.142 2.531-.43.644-.3 1.806-1.033 1.595-1.67M2.37 11.876c-.744-2.435-1.178-4.885-1.212-5.571-.109-2.172.417-3.683 1.562-4.493 1.837-1.299 4.84-.54 6.108-.13l-.01.01C6.795 3.734 6.843 7.226 6.85 7.44c0 .082.006.199.016.36.034.586.1 1.68-.074 2.918-.16 1.15.194 2.276.973 3.089q.12.126.252.237c-.347.371-1.1 1.193-1.903 2.158-.568.682-.96.551-1.088.508-.392-.13-.813-.587-1.239-1.322-.48-.839-.963-2.032-1.415-3.512m6.007 5.088a1.6 1.6 0 0 1-.432-.178c.089-.039.237-.09.483-.14 1.284-.265 1.482-.451 1.915-1 .099-.127.211-.27.367-.443a.4.4 0 0 0 .074-.13c.17-.151.272-.11.436-.042.156.065.308.26.37.475.03.102.062.295-.045.445-.904 1.266-2.222 1.25-3.168 1.013m2.094-3.988-.052.14c-.133.357-.257.689-.334 1.004-.667-.002-1.317-.288-1.81-.803-.628-.655-.913-1.566-.783-2.5.183-1.308.116-2.447.08-3.059l-.013-.22c.296-.262 1.666-.996 2.643-.772.446.102.718.406.83.928.585 2.704.078 3.83-.33 4.736a9 9 0 0 0-.23.546m7.364 4.572q-.024.266-.062.596l-.146.438a.4.4 0 0 0-.018.108c-.006.475-.054.649-.115.87-.064.229-.135.488-.18 1.057-.11 1.414-.878 2.227-2.417 2.556-1.515.325-1.784-.496-2.02-1.221a7 7 0 0 0-.078-.227c-.215-.586-.19-1.412-.157-2.555.016-.561-.025-1.901-.33-2.646q.006-.44.019-.892a.4.4 0 0 0-.016-.113 2 2 0 0 0-.044-.208c-.122-.428-.42-.786-.78-.935-.142-.059-.403-.167-.717-.087.067-.276.183-.587.309-.925l.053-.142c.06-.16.134-.325.213-.5.426-.948 1.01-2.246.376-5.178-.237-1.098-1.03-1.634-2.232-1.51-.72.075-1.38.366-1.709.532a6 6 0 0 0-.196.104c.092-1.106.439-3.174 1.736-4.482a4 4 0 0 1 .303-.276.35.35 0 0 0 .145-.064c.752-.57 1.695-.85 2.802-.833q.616.01 1.174.081c1.94.355 3.244 1.447 4.036 2.383.814.962 1.255 1.931 1.431 2.454-1.323-.134-2.223.127-2.68.78-.992 1.418.544 4.172 1.282 5.496.135.242.252.452.289.54.24.583.551.972.778 1.256.07.087.138.171.189.245-.4.116-1.12.383-1.055 1.717-.013.156-.043.447-.084.815-.046.208-.07.46-.1.766m.89-1.621c-.04-.832.27-.919.597-1.01l.135-.041a1 1 0 0 0 .134.103c.57.376 1.583.421 3.007.134-.202.177-.519.4-.953.601-.41.19-1.096.333-1.747.364-.72.034-1.086-.08-1.173-.151m.57-9.271c-.006.35-.054.669-.105 1.001-.055.358-.112.728-.127 1.177-.014.436.04.89.093 1.33.107.887.216 1.8-.207 2.701a4 4 0 0 1-.188-.385 8 8 0 0 0-.325-.617c-.616-1.104-2.057-3.69-1.32-4.744.38-.543 1.342-.566 2.179-.463m.228 7.013-.085-.107-.035-.044c.726-1.2.584-2.387.457-3.439-.052-.432-.1-.84-.088-1.222.013-.407.066-.755.118-1.092.064-.415.13-.844.111-1.35a.6.6 0 0 0 .012-.19c-.046-.486-.6-1.938-1.73-3.253a7.8 7.8 0 0 0-2.688-2.04A9.3 9.3 0 0 1 17.62.746c2.052.046 3.675.814 4.824 2.283a1 1 0 0 1 .067.1c.723 1.356-.276 6.275-2.987 10.54m-8.816-6.116c-.025.18-.31.423-.621.423a1 1 0 0 1-.081-.006.8.8 0 0 1-.506-.315c-.046-.06-.12-.178-.106-.285a.22.22 0 0 1 .093-.149c.118-.089.352-.122.61-.086.316.044.642.193.61.418m7.93-.411c.011.08-.049.2-.153.31a.72.72 0 0 1-.408.223 1 1 0 0 1-.075.005c-.293 0-.541-.234-.56-.371-.024-.177.264-.31.56-.352.298-.042.612.009.636.185"/></symbol>
+<symbol id="i-sync" viewBox="0 0 24 24"><path d="M3.38 8A9.5 9.5 0 0 1 12 2.5a9.5 9.5 0 0 1 9.215 7.182.75.75 0 1 0 1.456-.364C21.473 4.539 17.15 1 12 1a11 11 0 0 0-9.5 5.452V4.75a.75.75 0 0 0-1.5 0V8.5a1 1 0 0 0 1 1h3.75a.75.75 0 0 0 0-1.5zm-.595 6.318a.75.75 0 0 0-1.455.364C2.527 19.461 6.85 23 12 23c4.052 0 7.592-2.191 9.5-5.451v1.701a.75.75 0 0 0 1.5 0V15.5a1 1 0 0 0-1-1h-3.75a.75.75 0 0 0 0 1.5h2.37A9.5 9.5 0 0 1 12 21.5c-4.446 0-8.181-3.055-9.215-7.182"/></symbol>
+</svg>
+</body>
+</html>
