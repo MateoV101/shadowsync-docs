@@ -1,0 +1,10 @@
+Third-party software in the ShadowSync documentation site
+
+The documentation text is licensed under CC BY 4.0 (see LICENSE). The built site includes:
+
+- Material for MkDocs 9.8.2, MIT License, Copyright (c) 2016-2025 Martin Donath. https://github.com/squidfunk/mkdocs-material/blob/master/LICENSE
+- Mermaid 11.17.2, MIT License; its license ships next to the bundle in docs/assets/javascripts/mermaid-11.17.2.LICENSE.txt.
+- Icons from Font Awesome Free 7.1.0 by @fontawesome, https://fontawesome.com. License: https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License). Copyright 2025 Fonticons, Inc. The attribution is kept inside each icon SVG.
+- lunr 2.3.9, MIT License, Copyright (C) 2020 Oliver Nightingale. https://lunrjs.com. Bundled by Material for MkDocs in its search worker (assets/javascripts/workers/search.*.min.js). The site searches in English only, so the lunr-languages, wordcut.js and tinyseg.js files Material also ships are removed from the built site (hooks/strip_search_langs.py).
+- Material Design Icons by Pictogrammers (inlined by Material for MkDocs in the header and palette toggle), Pictogrammers Free License. https://github.com/Templarian/MaterialDesign/blob/master/LICENSE
+- Icons in the architecture diagram (docs/assets/images/architecture-light.png and architecture-dark.png), drawn unmodified at icon size: the Obsidian, Claude and PostgreSQL brand icons from Simple Icons, CC0 1.0 Universal, https://simpleicons.org (the trademarks belong to their owners; see TRADEMARKS.md); and the person, file-directory, terminal, sync, browser and database icons from Octicons, MIT License, Copyright (c) 2025 GitHub Inc. https://github.com/primer/octicons/blob/main/LICENSE

@@ -1,0 +1,160 @@
+site_name: ShadowSync
+site_description: Shared context for offensive security teams and their AI agents
+site_url: https://mateov101.github.io/shadowsync-docs/
+repo_url: https://github.com/MateoV101/shadowsync-docs
+copyright: "© 2026 Mateo Valenzuela · Docs: CC BY 4.0 · Code: FSL-1.1-ALv2"
+
+theme:
+  name: material
+  custom_dir: overrides
+  logo: assets/images/logo.png
+  favicon: assets/images/favicon.png
+  font: false
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - toc.follow
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - content.tabs.link
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/MateoV101/shadowsync-cli
+      name: shadowsync-cli (ss)
+    - icon: fontawesome/brands/github
+      link: https://github.com/MateoV101/shadowsync-server
+      name: shadowsync-server
+    - icon: fontawesome/brands/github
+      link: https://github.com/MateoV101/shadowsync-obsidian-plugin
+      name: shadowsync-obsidian-plugin
+    - icon: fontawesome/brands/github
+      link: https://github.com/MateoV101/shadowsync-docs
+      name: shadowsync-docs
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+extra_css:
+  - assets/extra.css
+
+extra_javascript:
+  - assets/javascripts/mermaid-11.17.2.min.js
+
+plugins:
+  - search:
+      lang: en
+
+hooks:
+  - hooks/strip_search_langs.py
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Home: index.md
+  - Get started:
+      - Install ss: get-started/install.md
+      - Operator quickstart: get-started/operator.md
+      - Admin quickstart: get-started/admin.md
+      - Requirements and ports: get-started/requirements.md
+  - User guide:
+      - Your first engagement: guide/first-engagement.md
+      - Before, during and after testing: guide/checklist.md
+      - The vault: guide/vault.md
+      - Agents: guide/agents.md
+      - Your agent and the team: guide/agent-team.md
+      - Recorded terminal: guide/terminal.md
+      - Team status and scope: guide/team-and-scope.md
+      - Broadcasts: guide/broadcasts.md
+      - Sync and conflicts: guide/sync.md
+      - Several engagements: guide/multiple-engagements.md
+      - Your account and devices: guide/account.md
+      - Keeping ss up to date: guide/updating.md
+      - Troubleshooting: guide/troubleshooting.md
+  - Admin guide:
+      - Deploy the server: admin/deploy.md
+      - First admin: admin/first-admin.md
+      - Users, roles and teams: admin/users-and-roles.md
+      - Devices and enrollment: admin/devices.md
+      - Engagements: admin/engagements.md
+      - Web console tour: admin/console.md
+      - Versions and updates: admin/updates.md
+      - Storage and encryption: admin/storage.md
+      - Backups: admin/backups.md
+      - Monitoring and health: admin/monitoring.md
+      - Security checklist: admin/security-checklist.md
+      - Troubleshooting: admin/troubleshooting.md
+  - Components:
+      - ss CLI:
+          - components/cli/index.md
+          - Files ss keeps: components/cli/files.md
+          - Windows, macOS and Linux: components/cli/platforms.md
+      - Obsidian plugin:
+          - components/obsidian/index.md
+          - Status bar and menus: components/obsidian/status-bar.md
+          - Settings: components/obsidian/settings.md
+          - Hook approval: components/obsidian/hooks.md
+      - Web console:
+          - components/console/index.md
+      - ss-server:
+          - components/server/index.md
+  - Reference:
+      - ss commands: reference/ss.md
+      - ss config: reference/ss-config.md
+      - ss-server: reference/ss-server.md
+      - Environment variables: reference/environment.md
+      - Who can write where: reference/permissions.md
+      - Security model: reference/security.md
+      - What ShadowSync sends where: reference/data.md
+      - Glossary: reference/glossary.md
+  - FAQ: faq.md
+  - Changelog:
+      - changelog/index.md
+      - ss-server: changelog/server.md
+      - ss CLI: changelog/ss.md
+      - Obsidian plugin: changelog/plugin.md
+      - Docs: changelog/docs.md
