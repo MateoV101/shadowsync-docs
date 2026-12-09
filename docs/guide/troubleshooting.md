@@ -17,7 +17,7 @@ On Linux, iproute2 has its own `ss` command in `/usr/bin`. If `ss --version` pri
 export PATH="$HOME/.local/bin:$PATH"
 ```
 
-Then check that `ss --version` prints `ss 1.0.0`. See [Install ss](../get-started/install.md#check-it).
+Then check that `ss --version` prints `ss` and its version, such as `ss 1.0.1`. See [Install ss](../get-started/install.md#check-it).
 
 ## "This device needs to be re-linked"
 

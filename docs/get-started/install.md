@@ -47,7 +47,7 @@ ss version
     export PATH="$HOME/.local/bin:$PATH"
     ```
 
-    Then check that `ss --version` prints `ss 1.0.0`.
+    Then check that `ss --version` prints `ss` and its version, such as `ss 1.0.1`.
 
 It prints the version of `ss`, the plugin in the vault you're in, and, once you're logged in, the server's version and the `ss` version it recommends. See [Keeping ss up to date](../guide/updating.md).
 

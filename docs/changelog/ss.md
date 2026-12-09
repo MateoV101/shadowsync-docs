@@ -2,6 +2,10 @@
 
 The `ss` command on each operator's machine. [Releases on GitHub](https://github.com/MateoV101/shadowsync-cli/releases).
 
+## 1.0.1
+
+- **`shadowsync update` works on macOS.** `ss update` refused to run through the `shadowsync` link the installer adds. It now only refuses links other than `shadowsync` → `ss` (development installs), unless you pass `--force`, and checks this the same way on macOS, Linux and Windows. Works with ss-server 1.0.0 and plugin 1.0.0.
+
 ## 1.0.0
 
 The first release.
