@@ -18,7 +18,7 @@ From nothing to an agent working in the engagement vault. You need a ShadowSync 
 
 Details, pinning a version and offline installs: [Install ss](install.md).
 
-On Linux, check that `ss --version` prints `ss 1.0.0`. If it prints `ss utility, iproute2-...`, you're running iproute2's `ss`: use `shadowsync`, the same command, wherever this guide says `ss`, or open a new terminal or run `export PATH="$HOME/.local/bin:$PATH"` (and add it to `~/.bashrc` or `~/.zshrc`). See [Install ss](install.md#check-it).
+On Linux, check that `ss --version` prints `ss` and its version, such as `ss 1.0.1`. If it prints `ss utility, iproute2-...`, you're running iproute2's `ss`: use `shadowsync`, the same command, wherever this guide says `ss`, or open a new terminal or run `export PATH="$HOME/.local/bin:$PATH"` (and add it to `~/.bashrc` or `~/.zshrc`). See [Install ss](install.md#check-it).
 
 ## 2. Log in
 
